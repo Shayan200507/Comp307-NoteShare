@@ -37,9 +37,24 @@
     gap: 16px;
 }
 
-.noteHeader button {
+.noteActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin-left: auto;
     flex-shrink: 0;
+}
+
+.bookmarkButton {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+}
+
+.bookmarkButton img {
+    width: 24px;
+    height: 24px;
 }
 
 .backButton:disabled {

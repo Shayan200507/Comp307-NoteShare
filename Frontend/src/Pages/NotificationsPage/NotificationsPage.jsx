@@ -83,6 +83,9 @@ export default function NotificationsPage() {
         <>
             <Header pageName="Notifications" />
             <main className={styles.page}>
+                <button className={styles.backButton} type="button" onClick={() => navigate('/home')}>
+                    Back to Home
+                </button>
                 <h1>Notifications</h1>
                 {!isLoggedIn ? <p>Checking your session...</p> :
                     loading ? <p>Loading notifications...</p> :

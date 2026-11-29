@@ -123,7 +123,7 @@ async function createNotificationTable() {
                 created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
                 FOREIGN KEY (user_id) REFERENCES User(id),
-                FOREIGN KEY (note_id) REFERENCES Note(id)
+                FOREIGN KEY (note_id) REFERENCES Note(id) ON DELETE CASCADE
             );
         `);
 
@@ -161,6 +161,32 @@ async function createQuestionsTable() {
         `);
 
         console.log("Questions table created successfully");
+    } catch (error) {
+        console.error(error);
+    } finally {
+        if (db) await db.close();
+    }
+}
+
+async function createBookmarksTable() {
+    let db;
+
+    try {
+        db = await OpenDatabase();
+
+        await db.exec(`
+            PRAGMA foreign_keys = ON;
+
+            CREATE TABLE IF NOT EXISTS Bookmarks (
+                user_id INTEGER NOT NULL,
+                note_id INTEGER NOT NULL,
+                PRIMARY KEY (user_id, note_id),
+                FOREIGN KEY (user_id) REFERENCES User(id),
+                FOREIGN KEY (note_id) REFERENCES Note(id) ON DELETE CASCADE
+            );
+        `);
+
+        console.log("Bookmarks table created successfully");
     } catch (error) {
         console.error(error);
     } finally {

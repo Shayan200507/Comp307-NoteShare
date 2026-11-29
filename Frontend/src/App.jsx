@@ -13,6 +13,7 @@ import QuestionDetailsPage from './Pages/QuestionDetailsPage/QuestionDetailsPage
 import MyCoursesPage from './Pages/MyCoursesPage/MyCoursesPage';
 import ReadNotePage from './Pages/ReadNotePage/ReadNotePage';
 import NotificationsPage from './Pages/NotificationsPage/NotificationsPage';
+import BookmarksPage from './Pages/BookmarksPage/BookmarksPage';
 
 function App() {
   
@@ -33,6 +34,7 @@ function App() {
       <Route path="/my-courses" element={<MyCoursesPage />} />
       <Route path="/readNote/:noteId" element={<ReadNotePage />} />
       <Route path="/notifications" element={<NotificationsPage />} />
+      <Route path="/bookmarks" element={<BookmarksPage />} />
 
     </Routes>
     </BrowserRouter>

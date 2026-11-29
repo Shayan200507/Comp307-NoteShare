@@ -17,6 +17,7 @@ export async function OpenDatabase(){
             driver: sqlite3.Database
         })
 
+        await db.exec('PRAGMA foreign_keys = ON');
         return db
     }
     catch(error){

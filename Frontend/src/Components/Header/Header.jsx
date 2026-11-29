@@ -69,7 +69,10 @@ function Header({ pageName = 'Home' }) {
                         setMenuOpen(false);
                         navigate('/my-courses');
                     }}>My Courses</button>                 
-                    <button type="button" disabled title="Saved Notes is not available yet">bookmarks</button>
+                    <button type="button" onClick={() => {
+                        setMenuOpen(false);
+                        navigate('/bookmarks');
+                    }}>Bookmarks</button>
                     <button type="button" onClick={() => {
                         setMenuOpen(false);
                         navigate('/notifications');

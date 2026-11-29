@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import Header from '../../Components/Header/Header';
 import styles from './ReadNotePage.module.css';
+import bookmarkOutline from '../../assets/bookmark-outline.svg';
+import bookmarkFilled from '../../assets/bookmark-filled.svg';
 
 export default function ReadNotePage() {
     const navigate = useNavigate();
@@ -17,6 +19,65 @@ export default function ReadNotePage() {
     const [definition, setDefinition] = useState(null);
     const [dictionaryLoading, setDictionaryLoading] = useState(false);
     const [dictionaryError, setDictionaryError] = useState('');
+    const [isBookmarked, setIsBookmarked] = useState(null);
+    const [bookmarkCount, setBookmarkCount] = useState(null);
+    const [bookmarkSaving, setBookmarkSaving] = useState(false);
+    const [bookmarkError, setBookmarkError] = useState('');
+    const [refresh, setRefresh] = useState(0)
+
+    useEffect(() => {
+        if (!isLoggedIn) return;
+        const controller = new AbortController();
+
+        async function loadBookmarkStatus() {
+            setIsBookmarked(null);
+            setBookmarkCount(null);
+            setBookmarkError('');
+            try {
+                const response = await fetch(`http://localhost:8000/api/Content/getBookmarkStatus/${encodeURIComponent(noteId)}`, {
+                    credentials: 'include',
+                    signal: controller.signal,
+                });
+                if (response.status === 401) {
+                    navigate('/', { replace: true });
+                    return;
+                }
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error);
+                setIsBookmarked(data.isBookmarked);
+                setBookmarkCount(data.bookmarkCount);
+            } catch (error) {
+                if (error.name !== 'AbortError') setBookmarkError(error.message);
+            }
+        }
+
+        loadBookmarkStatus();
+        return () => controller.abort();
+    }, [isLoggedIn, noteId, navigate, refresh]);
+
+    async function toggleBookmark() {
+        if (bookmarkSaving || isBookmarked === null) return;
+        setBookmarkSaving(true);
+        setBookmarkError('');
+        try {
+            const endpoint = isBookmarked ? 'removeBookmark' : 'addBookmark';
+            const response = await fetch(`http://localhost:8000/api/Content/${endpoint}/${encodeURIComponent(noteId)}`, {
+                method: isBookmarked ? 'DELETE' : 'POST',
+                credentials: 'include',
+            });
+            if (response.status === 401) {
+                navigate('/', { replace: true });
+                return;
+            }
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error);
+            setRefresh(value => value + 1);
+        } catch (error) {
+            setBookmarkError(error.message);
+        } finally {
+            setBookmarkSaving(false);
+        }
+    }
 
     async function lookupWord(formData) {
         if (dictionaryLoading) return;
@@ -130,7 +191,7 @@ export default function ReadNotePage() {
         <>
             <Header pageName="Browse" />
             <main className={styles.page}>
-                <button className={styles.backButton} type="button" onClick={() => navigate('/browse')}>Browse More</button>
+                <button className={styles.backButton} type="button" onClick={() => navigate(-1)}>Back</button>
                 {!isLoggedIn ? <p>Checking your session...</p> :
                     loading ? <p>Loading note...</p> :
                     error ? <p>{error}</p> : note && (
@@ -138,13 +199,27 @@ export default function ReadNotePage() {
                         <article className={styles.note}>
                             <div className={styles.noteHeader}>
                                 <h1>{note.title}</h1>
+                                <div className={styles.noteActions}>
                                 {note.pdfUrl && (
                                     <button className={styles.backButton} type="button" onClick={downloadNote} disabled={downloading}>
                                         {downloading ? 'Downloading...' : 'Download'}
                                     </button>
                                 )}
+                                    <button
+                                        className={`${styles.backButton} ${styles.bookmarkButton}`}
+                                        type="button"
+                                        onClick={toggleBookmark}
+                                        disabled={isBookmarked === null || bookmarkSaving}
+                                    
+                                        title={isBookmarked ? 'Remove bookmark' : 'Add bookmark'}
+                                    >
+                                        <img src={isBookmarked ? bookmarkFilled : bookmarkOutline} alt="" />
+                                        <span>{bookmarkCount === null ? '...' : bookmarkCount}</span>
+                                    </button>
+                                </div>
                             </div>
                             {downloadError && <p>{downloadError}</p>}
+                            {bookmarkError && <p>{bookmarkError}</p>}
                             <p>{note.description}</p>
                             <p>Uploaded: {note.uploaded_at?.slice(0, 10)}</p>
                             {note.pdfUrl && (

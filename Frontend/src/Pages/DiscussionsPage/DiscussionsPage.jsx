@@ -143,7 +143,15 @@ function DiscussionsPage() {
                         )}
                         <ul className={styles.questionList}>
                             {questions.map(question => (
-                                <li key={question.id} className={styles.question}>
+                                <li
+                                    key={question.id}
+                                    className={styles.question}
+                                    onClick={() => navigate(`/question/${question.id}`)}
+                                    tabIndex={0}
+                                    onKeyDown={event => {
+                                        if (event.key === 'Enter') navigate(`/question/${question.id}`);
+                                    }}
+                                >
                                     <h3>{question.title}</h3>
                                     <p>By {question.email?.split('@')[0] }</p>
                                 </li>

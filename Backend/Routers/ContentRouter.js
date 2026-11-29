@@ -18,6 +18,10 @@ import { getCourseQuestions } from "../Controllers/getCourseQuestions.js"
 import { getQuestionResponses } from "../Controllers/getQuestionResponses.js"
 import { getQuestionDetails } from "../Controllers/getQuestiondetails.js"
 import { checkDictionary } from "../Controllers/checkDictionary.js"
+import { addBookmark } from "../Controllers/addBookmark.js"
+import { removeBookmark } from "../Controllers/removeBookmark.js"
+import { getBookmarkStatus } from "../Controllers/getBookmarkStatus.js"
+import { getBookmarked } from "../Controllers/getbookmarked.js"
 
 
 
@@ -40,5 +44,9 @@ ContentHandler.get("/getCourseQuestions/:courseID", LoginCheck, getCourseQuestio
 ContentHandler.get("/getQuestionResponses/:QuestionID", LoginCheck, getQuestionResponses)
 ContentHandler.get("/getQuestionDetails/:QuestionID", LoginCheck, getQuestionDetails)
 ContentHandler.get("/checkDictionary/:word", LoginCheck, checkDictionary)
+ContentHandler.post("/addBookmark/:noteId", LoginCheck, addBookmark)
+ContentHandler.delete("/removeBookmark/:noteId", LoginCheck, removeBookmark)
+ContentHandler.get("/getBookmarkStatus/:noteId", LoginCheck, getBookmarkStatus)
+ContentHandler.get("/getBookmarked", LoginCheck, getBookmarked)
 
 
