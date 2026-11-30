@@ -74,6 +74,12 @@
     border-radius: 8px;
 }
 
+.openPdf {
+    display: none;
+    color: #151515;
+    text-decoration: none;
+}
+
 .content {
     margin-top: 24px;
 }
@@ -112,5 +118,19 @@
     .note,
     .dictionary {
         padding: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .note {
+        padding: 8px;
+    }
+
+    .pdf {
+        display: none;
+    }
+
+    .openPdf {
+        display: inline-block;
     }
 }

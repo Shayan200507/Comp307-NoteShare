@@ -1,5 +1,6 @@
 .header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 32px;
     min-height: 56px;
@@ -26,6 +27,7 @@
 
 .navigation {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 28px;
     flex: 1.5;
@@ -98,11 +100,10 @@
 }
 
 .dropdown {
-    position: fixed;
-    top: 46px;
+    position: absolute;
+    top: 100%;
     right: 0;
     width: 170px;
-    height: calc(100dvh - 46px);
     padding: 6px;
     box-sizing: border-box;
     background: black;
@@ -131,6 +132,16 @@
     background: #333;
 }
 
+@media (max-width: 900px) {
+    .header {
+        gap: 16px;
+    }
+
+    .navigation {
+        gap: 16px;
+    }
+}
+
 @media (max-width: 600px) {
     .header {
         flex-direction: column;
@@ -139,7 +150,13 @@
     }
 
     .navigation {
-        gap: 24px;
+        justify-content: center;
+        gap: 0 16px;
+        width: 100%;
+    }
+
+    .menu {
+        align-self: flex-end;
     }
 
 }

@@ -223,11 +223,19 @@ export default function ReadNotePage() {
                             <p>{note.description}</p>
                             <p>Uploaded: {note.uploaded_at?.slice(0, 10)}</p>
                             {note.pdfUrl && (
+                                <>
                                 <iframe
                                     className={styles.pdf}
                                     src={note.pdfUrl}
                                     title={`PDF: ${note.title}`}
                                 />
+                                <a
+                                    className={`${styles.backButton} ${styles.openPdf}`}
+                                    href={note.pdfUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >Open PDF</a>
+                                </>
                             )}
                         </article>
                         <aside className={styles.dictionary}>
