@@ -5,6 +5,7 @@ import cors from "cors";
 import {AuthHandler} from "./Routers/AuthRouter.js"
 import {ContentHandler} from "./Routers/ContentRouter.js"
 import path from "path"
+import { LoginCheck } from "./Middleware/LoginCheck.js";
 
 
 
@@ -19,11 +20,6 @@ server.use(cors({
 
 server.use(express.json())
 
-server.use("/Uploads", express.static(
-    path.join(import.meta.dirname, "Uploads")
-));
-
-
 server.use(session({
     secret: process.env.SPIRAL_SESSION_SECRET|| 'dev-secret' ,
     resave: false,
@@ -37,6 +33,11 @@ server.use(session({
 
 }))
 
+// proposed fix for SEC-01 (unauthenticated PDF access)
+// The session must be initialized before checking access to uploaded documents.
+server.use("/Uploads", LoginCheck, express.static(
+    path.join(import.meta.dirname, "Uploads")
+));
 
 server.use("/api/auth",AuthHandler)
 server.use("/api/Content",ContentHandler)

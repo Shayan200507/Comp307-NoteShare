@@ -12,8 +12,10 @@ const storage = multer.diskStorage({
     }
 });
 
+// proposed fix for SEC-17 (unrestricted PDF upload size)
 const upload = multer({
     storage,
+    limits: { fileSize: 25 * 1024 * 1024 },
     fileFilter: (req, file, cb) => {
         if (file.mimetype === "application/pdf") {
             cb(null, true);
