@@ -68,7 +68,7 @@ export function HomePage() {
         <>
             <Header pageName="Home" />
             <main className={styles.page}>
-                <section className={styles.hero} aria-labelledby="home-heading">
+                <section className={styles.hero}>
                     <div className={styles.content}>
                         <h1 id="home-heading">Share, Discover, and<br />Access Course Notes</h1>
                         <p>A student-driven platform to upload, find, and share
@@ -79,7 +79,7 @@ export function HomePage() {
                 </section>
                 {!user && <p>Checking your session...</p>}
                 {user && (
-                    <section className={styles.myNotes} aria-labelledby="my-notes-heading">
+                    <section className={styles.myNotes}>
                         <h1 id="my-notes-heading">My Notes</h1>
                         {loading ? <p>Loading your notes...</p> :
                             error ? <p>{error}</p> :

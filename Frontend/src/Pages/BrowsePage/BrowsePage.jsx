@@ -12,6 +12,7 @@ function BrowsePage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [search, setSearch] = useState('');
+    const [filter, setFilter] = useState('most-recent');
 
     const filteredNotes = notes.filter(note =>
         note.title.toLowerCase().includes(search.toLowerCase()) ||
@@ -45,7 +46,7 @@ function BrowsePage() {
             setLoading(true);
             setError('');
             try {
-                const response = await fetch('http://localhost:8000/api/Content/getAllNotes', {
+                const response = await fetch(`http://localhost:8000/api/Content/filterSearch/${filter}`, {
                     credentials: 'include',
                     signal: controller.signal,
                 });
@@ -68,7 +69,7 @@ function BrowsePage() {
 
         loadNotes();
         return () => controller.abort();
-    }, [isLoggedIn, navigate]);
+    }, [isLoggedIn, navigate, filter]);
 
     return (
         <>
@@ -76,10 +77,18 @@ function BrowsePage() {
             <main className={styles.page}>
                 <div className={styles.heading}>
                     <h1>Browse Notes</h1>
+                    <select
+                        className={styles.search}
+                        value={filter}
+                        onChange={event => setFilter(event.target.value)}
+                    >
+                        <option value="most-recent">Most recent</option>
+                        <option value="most-bookmarks">Most bookmarks</option>
+                        <option value="my-courses">My courses</option>
+                    </select>
                     <input
                         className={styles.search}
                         type="search"
-                        aria-label="Search notes"
                         placeholder="Search notes..."
                         value={search}
                         onChange={event => setSearch(event.target.value)}
@@ -88,7 +97,7 @@ function BrowsePage() {
                 {!isLoggedIn ? <p>Checking your session...</p> :
                     loading ? <p>Loading notes...</p> :
                     error ? <p>{error}</p> :
-                    notes.length === 0 ? <p>No notes have been uploaded yet.</p> :
+                    notes.length === 0 ? <p>No notes found for this filter.</p> :
                     filteredNotes.length === 0 ? <p>No matching notes found.</p> : (
                         <div className={styles.notes}>
                             {filteredNotes.map(note => <NoteCard key={note.id} note={note} />)}

@@ -180,7 +180,6 @@ export default function MyCoursesPage() {
                                         className={styles.removeButton}
                                         type="button"
                                         disabled={removingId !== null || addingId !== null}
-                                        aria-label={`Remove ${course.course_code}`}
                                         onClick={() => removeCourse(course.id)}
                                     >
                                         {removingId === course.id ? 'Removing...' : 'Remove'}
@@ -204,7 +203,6 @@ export default function MyCoursesPage() {
                                             className={styles.removeButton}
                                             type="button"
                                             disabled={addingId !== null || removingId !== null}
-                                            aria-label={`Add ${course.course_code}`}
                                             onClick={() => addCourse(course.id)}
                                         >
                                             {addingId === course.id ? 'Adding...' : 'Add'}

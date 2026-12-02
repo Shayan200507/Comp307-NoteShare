@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 const uploadPath = path.join(import.meta.dirname, "../Uploads");
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, "Uploads/");
+        cb(null, uploadPath);
     },
     filename: (req, file, cb) => {
         cb(null, `${randomUUID()}.pdf`);
