@@ -1,14 +1,15 @@
 // Shayan Sheikh
 import { OpenDatabase } from "../Database/OpenDatabase.js";
 import { open, unlink } from "node:fs/promises";
-export async function notifyCourseUsers({ noteId, courseId }) {
+
+export async function notifyCourseUsers({ noteId, courseId, userId }) {
     const db = await OpenDatabase();
 
     try {
         await db.exec('BEGIN TRANSACTION');
         const users = await db.all(
-            'SELECT user_id FROM Subscription WHERE course_id = ?',
-            [courseId]
+            'SELECT user_id FROM Subscription WHERE course_id = ? AND user_id != ?',
+            [courseId, userId]
         );
 
         for (const user of users) {
@@ -86,9 +87,16 @@ export async function uploadNote(req, res) {
         // proposed fix for notification failure after a successful note upload
         // A notification error should not make a saved note look like a failed upload.
         try {
-            await notifyCourseUsers({ noteId: result.lastID, courseId });
+            await notifyCourseUsers({
+                noteId: result.lastID,
+                courseId,
+                userId
+            });
         } catch (error) {
-            console.error("Note uploaded, but notifications could not be created:", error);
+            console.error(
+                "Note uploaded, but notifications could not be created:",
+                error
+            );
         }
 
         return res.status(201).json({

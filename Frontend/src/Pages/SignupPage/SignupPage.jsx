@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import bookIcon from './icons/book.svg';
 import mailIcon from './icons/mail.svg';
 import lockIcon from './icons/lock.svg';
+import studyIllustration from '../../assets/signup-study.svg';
 import styles from './SignupPage.module.css';
 
 function SignupPage() {
@@ -62,10 +63,16 @@ function SignupPage() {
 
     return (
         <main className={styles.page}>
-            <section className={styles.card}>
+            <div className={styles.layout}>
+            <div className={styles.intro}>
+                <h1>Share, Discover, and Collaborate on <span>Course Notes</span></h1>
+                <p>NoteShare is a student-driven platform to upload, find, and discuss course notes, all in one place.</p>
+                <img className={styles.illustration} src={studyIllustration} alt="Laptop showing shared course notes beside books and pencils" />
+            </div>
+            <div className={styles.card}>
                 <header className={styles.brand}>
                     <img src={bookIcon} className={styles.logo} alt="" />
-                    <h1>NoteShare</h1>
+                    <h2>NoteShare</h2>
                     <p>Share, discover, and access course notes</p>
                 </header>
 
@@ -100,7 +107,8 @@ function SignupPage() {
                 <p className={styles.footer}>
                     Already have an account? <button type="button" className={styles.login} onClick={() => navigate('/login')}>Log In</button>
                 </p>
-            </section>
+            </div>
+            </div>
         </main>
     );
 }

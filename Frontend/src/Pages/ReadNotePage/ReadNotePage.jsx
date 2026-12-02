@@ -15,6 +15,32 @@ export default function ReadNotePage() {
     const [error, setError] = useState('');
     const [downloading, setDownloading] = useState(false);
     const [downloadError, setDownloadError] = useState('');
+    const [userId, setUserId] = useState(null);
+    const [deleting, setDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState('');
+
+    async function deleteNote() {
+        if (deleting) return;
+        setDeleting(true);
+        setDeleteError('');
+        try {
+            const response = await fetch(`http://localhost:8000/api/Content/deleteNote/${encodeURIComponent(noteId)}`, {
+                method: 'DELETE',
+                credentials: 'include',
+            });
+            if (response.status === 401) {
+                navigate('/', { replace: true });
+                return;
+            }
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error);
+            navigate(-1);
+        } catch (error) {
+            setDeleteError(error.message);
+        } finally {
+            setDeleting(false);
+        }
+    }
     const [word, setWord] = useState('');
     const [definition, setDefinition] = useState(null);
     const [dictionaryLoading, setDictionaryLoading] = useState(false);
@@ -138,7 +164,8 @@ export default function ReadNotePage() {
 
         async function checkSession() {
             try {
-                await getCurrentUser({ signal: controller.signal });
+                const user = await getCurrentUser({ signal: controller.signal });
+                setUserId(user.id);
                 setIsLoggedIn(true);
             } catch (error) {
                 if (error.name !== 'AbortError') {
@@ -205,6 +232,11 @@ export default function ReadNotePage() {
                                         {downloading ? 'Downloading...' : 'Download'}
                                     </button>
                                 )}
+                                {userId === note.user_id && (
+                                    <button className={`${styles.backButton} ${styles.deleteButton}`} type="button" onClick={deleteNote} disabled={deleting}>
+                                        {deleting ? 'Deleting...' : 'Delete'}
+                                    </button>
+                                )}
                                     <button
                                         className={`${styles.backButton} ${styles.bookmarkButton}`}
                                         type="button"
@@ -219,6 +251,7 @@ export default function ReadNotePage() {
                                 </div>
                             </div>
                             {downloadError && <p>{downloadError}</p>}
+                            {deleteError && <p>{deleteError}</p>}
                             {bookmarkError && <p>{bookmarkError}</p>}
                             <p>{note.description}</p>
                             <p>Uploaded: {note.uploaded_at?.slice(0, 10)}</p>

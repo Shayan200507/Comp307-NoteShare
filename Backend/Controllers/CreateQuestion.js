@@ -5,7 +5,7 @@ import { OpenDatabase } from "../Database/OpenDatabase.js";
 export async function CreateQuestion(req, res) {
 
     const id = req.session.userId
-    const { course_code, title, body } = req.body ?? {};
+    const { course_code, title, body } = req.body;
     if (typeof title !== 'string' || !title.trim()) {
         return res.status(400).json({ error: "Question title is required" });
     }

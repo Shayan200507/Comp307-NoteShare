@@ -134,7 +134,7 @@ function DiscussionsPage() {
                     >+ New Post</button>
                 )}
                 {isLoggedIn && selectedCourseId && (
-                    <section className={styles.questions} aria-labelledby="questions-heading">
+                    <section className={styles.questions}>
                         <h2 id="questions-heading">Questions</h2>
                         {questionsLoading && <p>Loading questions...</p>}
                         {questionsError && <p>{questionsError}</p>}

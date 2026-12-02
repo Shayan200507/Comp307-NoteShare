@@ -13,6 +13,17 @@
     background: #fff;
     font: inherit;
     cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.backButton:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.deleteButton {
+    background: #c62828;
+    border-color: #c62828;
+    color: #fff;
 }
 
 .note {
@@ -39,6 +50,8 @@
 
 .noteActions {
     display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
     align-items: center;
     gap: 8px;
     margin-left: auto;

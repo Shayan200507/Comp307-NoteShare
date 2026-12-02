@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" fill="none">
+  <ellipse cx="280" cy="268" rx="260" ry="22" fill="#ddd"/>
+  <rect x="20" y="220" width="115" height="32" rx="9" fill="#fafafa" stroke="#777" stroke-width="3"/>
+  <path d="M30 231h93M30 241h93" stroke="#ddd" stroke-width="2"/>
+  <rect x="30" y="188" width="105" height="31" rx="9" fill="#eee" stroke="#999" stroke-width="3"/>
+  <path d="M40 199h83M40 209h83" stroke="#ccc" stroke-width="2"/>
+  <rect x="119" y="42" width="327" height="221" rx="12" fill="#252525"/>
+  <circle cx="282" cy="50" r="2" fill="#888"/>
+  <rect x="130" y="59" width="305" height="191" rx="3" fill="#f6f6f6"/>
+  <path d="M130 62a3 3 0 0 1 3-3h299a3 3 0 0 1 3 3v27H130V62Z" fill="#fff"/>
+  <path d="M143 70c5-2 8-2 12 0v10c-4-2-7-2-12 0V70Zm12 0c4-2 7-2 12 0v10c-5-2-8-2-12 0" stroke="#333" stroke-width="1.5"/>
+  <text x="174" y="78" fill="#252525" font-family="Arial, sans-serif" font-size="10" font-weight="bold">NoteShare</text>
+  <rect x="245" y="68" width="177" height="13" rx="6" fill="#f2f2f2"/>
+  <circle cx="409" cy="74" r="3" stroke="#999"/>
+  <path d="m411 76 3 3" stroke="#999"/>
+  <rect x="140" y="99" width="64" height="139" rx="5" fill="#e7e7e7"/>
+  <path d="m148 117 24-10 24 10-24 10-24-10Z" fill="#333"/>
+  <path d="M158 123v10q14 9 28 0v-10" fill="#555"/>
+  <path d="M151 148h42M151 162h33M151 176h38M151 190h30M151 204h39M151 218h27" stroke="#bcbcbc" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#fff" stroke="#e4e4e4">
+    <rect x="215" y="99" width="208" height="40" rx="5"/>
+    <rect x="215" y="148" width="208" height="40" rx="5"/>
+    <rect x="215" y="197" width="208" height="40" rx="5"/>
+  </g>
+  <g stroke="#555" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M229 108h10l6 6v15h-16v-21Zm10 0v6h6"/>
+    <path d="M229 157h10l6 6v15h-16v-21Zm10 0v6h6"/>
+    <path d="M229 206h10l6 6v15h-16v-21Zm10 0v6h6"/>
+  </g>
+  <g stroke-linecap="round" stroke-width="5">
+    <path d="M259 113h85M259 162h119M259 211h101" stroke="#aaa"/>
+    <path d="M259 125h144M259 174h135M259 223h143" stroke="#e1e1e1"/>
+  </g>
+  <path d="M100 263h365l-13 13H113l-13-13Z" fill="#999"/>
+  <path d="M100 263h365v4H100z" fill="#c6c6c6"/>
+  <path d="M247 263h72l-6 5h-60l-6-5Z" fill="#777"/>
+  <path d="m479 204-6-61M492 204l10-66M488 204l-2-52M499 204l17-52" stroke="#444" stroke-width="7" stroke-linecap="round"/>
+  <path d="m473 143-2-8-2 8m33-5 2-9 2 10m10 13 4-9-1 10" fill="#aaa"/>
+  <path d="M466 196h48l-5 61h-38l-5-61Z" fill="#555"/>
+  <path d="M474 201h32" stroke="#777" stroke-width="3"/>
+</svg>

@@ -72,6 +72,11 @@
     font-size: 14px;
     white-space: nowrap;
     cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.logout:active:not(:disabled) {
+    transform: scale(0.95);
 }
 
 .menu {
@@ -79,6 +84,7 @@
 }
 
 .menuToggle {
+    position: relative;
     display: flex;
     justify-content: center;
     width: 40px;
@@ -103,7 +109,7 @@
     position: absolute;
     top: 100%;
     right: 0;
-    width: 170px;
+    width: 190px;
     padding: 6px;
     box-sizing: border-box;
     background: black;
@@ -130,6 +136,30 @@
 
 .dropdown button:not(:disabled):hover {
     background: #333;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #c62828;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.menuBadge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+}
+
+.notificationBadge {
+    margin-left: 8px;
+    vertical-align: middle;
 }
 
 @media (max-width: 900px) {

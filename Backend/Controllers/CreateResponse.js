@@ -8,10 +8,15 @@ export async function CreateResponse(req, res) {
 
     // proposed fix for SEC-25 (blank discussion responses)
     if (typeof body !== "string" || !body.trim()) {
-        return res.status(400).json({ error: "Comment cannot be empty" });
+        return res.status(400).json({
+            error: "Comment cannot be empty"
+        });
     }
+
     if (!Number.isSafeInteger(Number(question_id)) || Number(question_id) < 1) {
-        return res.status(400).json({ error: "Invalid question ID" });
+        return res.status(400).json({
+            error: "Invalid question ID"
+        });
     }
 
     let db;

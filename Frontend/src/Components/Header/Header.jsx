@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import bookIcon from '../../Pages/SignupPage/icons/book.svg';
 import menuIcon from '../../assets/menu.svg';
@@ -9,7 +9,33 @@ function Header({ pageName = 'Home' }) {
     const [loggingOut, setLoggingOut] = useState(false);
     const [error, setError] = useState('');
     const [menuOpen, setMenuOpen] = useState(false);
+    const [notificationCount, setNotificationCount] = useState(0);
     const pages = ['Home', 'Browse', 'Upload', 'Discussions'];
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        async function loadNotifications() {
+            try {
+                const response = await fetch('http://localhost:8000/api/Content/getUserNotifications', {
+                    credentials: 'include',
+                    signal: controller.signal,
+                });
+                if (response.status === 401) {
+                    setNotificationCount(0);
+                    return;
+                }
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error);
+                setNotificationCount(data.length);
+            } catch (error) {
+                if (error.name !== 'AbortError') console.error(error.message);
+            }
+        }
+
+        loadNotifications();
+        return () => controller.abort();
+    }, [pageName, menuOpen]);
 
     async function logout() {
         setLoggingOut(true);
@@ -58,11 +84,14 @@ function Header({ pageName = 'Home' }) {
                 <button
                     type="button"
                     className={styles.menuToggle}
-                    aria-label="My notes menu"
-                    aria-expanded={menuOpen}
                     onClick={() => setMenuOpen(!menuOpen)}
                 >
                     <img src={menuIcon} alt="" />
+                    {notificationCount > 0 && (
+                        <span className={`${styles.badge} ${styles.menuBadge}`}>
+                            {notificationCount > 99 ? '99+' : notificationCount}
+                        </span>
+                    )}
                 </button>
                 {menuOpen && <div className={styles.dropdown}>
                     <button type="button" onClick={() => {
@@ -76,7 +105,14 @@ function Header({ pageName = 'Home' }) {
                     <button type="button" onClick={() => {
                         setMenuOpen(false);
                         navigate('/notifications');
-                    }}>Notifications</button>
+                    }}>
+                        Notifications
+                        {notificationCount > 0 && (
+                            <span className={`${styles.badge} ${styles.notificationBadge}`}>
+                                {notificationCount > 99 ? '99+' : notificationCount}
+                            </span>
+                        )}
+                    </button>
                 </div>}
             </div>
             {error && <p>{error}</p>}
