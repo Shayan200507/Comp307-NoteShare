@@ -26,6 +26,11 @@ function SignupPage() {
             return;
         }
 
+        // proposed fix for SEC-08 (weak password registration)
+        if (password.length < 8) {
+            setError('Password must be at least 8 characters');
+            return;
+        }
         if (password !== confirmPassword) {
             setError('Passwords do not match');
             return;
