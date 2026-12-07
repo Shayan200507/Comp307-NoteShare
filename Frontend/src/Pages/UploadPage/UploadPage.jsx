@@ -1,3 +1,4 @@
+// Matthew Bailet
 import { getCurrentUser } from '../../api/auth';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -32,11 +33,14 @@ function UploadPage() {
                 navigate('/', { replace: true });
                 return;
             }
-            if (!response.ok) throw new Error('Upload failed');
+            if (!response.ok) {
+                const data = await response.json().catch(() => ({}));
+                throw new Error(data.error || 'Upload failed');
+            }
 
             setUploadSuccess('Note uploaded successfully.');
-        } catch {
-            setUploadError('Unable to upload your note. Please try again.');
+        } catch (error) {
+            setUploadError(error.message || 'Unable to upload your note. Please try again.');
         } finally {
             setUploading(false);
         }

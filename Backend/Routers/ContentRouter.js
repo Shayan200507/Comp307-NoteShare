@@ -1,4 +1,9 @@
 // Shayan Sheikh
+// Matthew Bailet
+// Samuel Kinyua
+// Muhammed Taha Leghari
+// Route list. upload/retrieve/delete = matthew, filter + dictionary = samuel,
+// notifications + courses = taha, discussions = shayan.
 import express from "express"
 import { LoginCheck } from "../Middleware/LoginCheck.js"
 import { registerCourse } from "../Controllers/registerCourses.js"
@@ -7,6 +12,7 @@ import { getAllCourses } from "../Controllers/getAllCourses.js"
 import { unregisterCourse } from "../Controllers/RemoveCourse.js"
 import { uploadNote } from "../Controllers/UploadNotes.js"
 import upload from "../Middleware/UploadMiddleware.js"
+import multer from "multer"
 import { getAllNotes } from "../Controllers/getAllNotes.js"
 import { filterSearch } from "../Controllers/filterSearch.js"
 import { RetrieveFile } from "../Controllers/RetrieveFile.js"
@@ -34,7 +40,20 @@ ContentHandler.post("/registerCourses", LoginCheck, registerCourse)
 ContentHandler.get("/getUserCourse", LoginCheck, getUserCourse)
 ContentHandler.get("/getAllCourses", LoginCheck, getAllCourses)
 ContentHandler.delete("/removeCourses", LoginCheck, unregisterCourse)
-ContentHandler.post("/uploadNotes", LoginCheck, upload.single("file"), uploadNote)
+function handleUpload(req, res, next) {
+    upload.single("file")(req, res, (error) => {
+        if (!error) return next();
+        if (error instanceof multer.MulterError && error.code === "LIMIT_FILE_SIZE") {
+            return res.status(413).json({ error: "PDF must be 25 MB or smaller" });
+        }
+        if (error.message === "Only PDFs allowed") {
+            return res.status(400).json({ error: "Only PDF files are allowed" });
+        }
+        console.error(error);
+        return res.status(400).json({ error: "Invalid upload request" });
+    });
+}
+ContentHandler.post("/uploadNotes", LoginCheck, handleUpload, uploadNote)
 ContentHandler.get("/getAllNotes", LoginCheck, getAllNotes)
 ContentHandler.get("/filterSearch/:filter", LoginCheck, filterSearch)
 ContentHandler.get("/filterSearch", LoginCheck, filterSearch)

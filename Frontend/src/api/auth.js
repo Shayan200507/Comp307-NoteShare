@@ -1,3 +1,4 @@
+// Matthew Bailet
 export async function getCurrentUser({ signal } = {}) {
     const response = await fetch('http://localhost:8000/api/auth/me', {
         method: 'GET',

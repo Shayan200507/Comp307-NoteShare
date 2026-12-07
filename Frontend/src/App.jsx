@@ -1,5 +1,9 @@
-
-
+// Shayan Sheikh
+// Matthew Bailet
+// Samuel Kinyua
+// Muhammed Taha Leghari
+// routes. /upload /readNote /home notes = matthew, /browse /login = samuel,
+// /notifications /my-courses / signup = taha, discussions pages = shayan.
 import { BrowserRouter, Routes, Route } from "react-router";
 
 import SignupPage from './Pages/SignupPage/SignupPage';

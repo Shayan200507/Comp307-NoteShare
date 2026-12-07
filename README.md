@@ -1,122 +1,95 @@
 <!-- Shayan Sheikh -->
 # NoteShare
 
-NoteShare is a student platform for sharing PDF course notes. Users can register for courses, upload notes, browse and download PDFs, and receive notifications about new notes in their courses.
+NoteShare is a student platform for sharing PDF course notes. Users sign up, register for courses, upload notes, browse and download PDFs, bookmark notes, look up words, get notifications when a subscribed course has a new note, and post in course discussions.
 
-This document describes the features implemented as of November 25, 2026.
+## Run locally
+
+1. Backend: `cd Backend && npm install && node server.js` (port 8000)
+2. Frontend: `cd Frontend && npm install && npm run dev` (port 5173)
+3. Open http://localhost:5173
+
+Signup is `/`. Login is `/login`. Logged-in pages send the session cookie.
 
 ## Main navigation
 
-The header contains Home, Browse, Upload, Request, Log out, and a hamburger dropdown. The active main navigation item is highlighted.
+The header has Home, Browse, Upload, Discussions, Log out, and a hamburger menu. The active main item is highlighted.
 
-| Menu item | Route | Current functionality |
+| Menu item | Route | What it does |
 | --- | --- | --- |
-| Home | `/home` | Introduction, books illustration, and a course search bar. The search sends the query to Browse, but filtering is not implemented yet. |
-| Browse | `/browse` | Fetches all notes and displays clickable note cards, newest first. |
-| Upload | `/upload` | Uploads a PDF with a course, title, and description. |
-| Request | `/request` | Placeholder page with a login check. Note requests are not implemented yet. |
-| Log out | No separate page | Ends the session and reloads the current page. Its session check then redirects to signup. |
+| Home | `/home` | Intro plus **My Notes** (notes you uploaded). |
+| Browse | `/browse` | All notes, with a search bar and filters. |
+| Upload | `/upload` | Upload a PDF with course, title, and description. |
+| Discussions | `/discussions` | Questions and replies per course. |
+| Log out | No separate page | Ends the session and reloads. |
 
-## Hamburger dropdown
+## Hamburger menu
 
-Clicking the hamburger button toggles the dropdown using React state and conditional rendering. Selecting an available page closes the menu.
-
-| Option | Route | Current functionality |
+| Option | Route | What it does |
 | --- | --- | --- |
-| My Courses | `/my-courses` | Shows registered courses and available courses, with Add and Remove buttons. |
-| My Uploads | Not implemented | Disabled menu option. |
-| Saved Notes | Not implemented | Disabled menu option. |
-| Notifications | `/notifications` | Shows notifications for the logged-in user as clickable note cards. |
+| My Courses | `/my-courses` | Registered courses and available courses. Add / Remove. |
+| Bookmarks | `/bookmarks` | Notes you saved. |
+| Notifications | `/notifications` | New-note alerts for courses you are in. The menu shows a count. |
 
 ## Authentication
 
-- Signup is available at `/`, and login at `/login`.
-- Authentication uses a server session and cookies.
-- Private pages check `/api/auth/me`. A failed session check redirects to signup.
-- Content API routes use the `LoginCheck` middleware.
-- Requests that need the session include credentials.
+- Signup `/`, login `/login`.
+- Session is a `sid` cookie plus an in-memory map in `Backend/Middleware/Session.js` (not express-session).
+- Private pages call `/api/auth/me`. A failed check sends you to signup.
+- Content routes use `LoginCheck`. PDF files under `/Uploads` also need a login.
 
-## Course subscriptions
+## Upload and download
 
-My Courses displays the user's registered courses first, followed by available courses. Already registered courses are filtered out of the available list.
+Upload form: Course (your subscriptions), Title, Description, PDF. Multer saves the file; SQLite stores the metadata. The PDF header is checked, size is capped at 25 MB, and you can only upload to a course you are subscribed to.
 
-- **Add** registers the user for one course.
-- **Remove** removes that course subscription, not the course itself.
-- Successful additions and removals update a refresh dependency so both course lists are fetched again.
-- **Back to Home** returns to the home page.
+Home lists your uploads. Read Note (`/readNote/:noteId`) embeds the PDF, lets you download it (filename from the title), and lets the uploader delete it.
 
-## Uploading notes
+## Browse, search, and filters
 
-The upload form contains four required fields: Course, Title, Description, and File (PDF). The course dropdown fetches the user's registered courses from the backend.
+Browse loads notes through `/api/Content/filterSearch/:filter`:
 
-The form uses React's `action` prop to send a `FormData` object. Multer processes the file field named `file`, saves the PDF, and the controller stores the note metadata in SQLite. The form shows uploading, success, and error messages.
+- Most recent
+- Most bookmarks
+- My courses
 
-After the note is saved, a notification is inserted for every user subscribed to that course, including the uploader if subscribed. These are in-app notifications, not email or push notifications.
+The search box filters that list by title, course code, or description.
 
-The file picker works; drag-and-drop uploading is not implemented.
+## Dictionary
 
-## Browsing, reading, and downloading
-
-Browse uses a reusable `NoteCard` component. Each card displays the course code, title, description, PDF label, and upload date.
-
-- Clicking a card, or pressing Enter while it is focused, opens `/readNote/:noteId`.
-- Read Note checks the session and fetches the selected note in separate effects.
-- The page displays the note details and embeds the PDF in an iframe.
-- The Download button downloads the PDF using the note title as its filename.
-- Back to Browse returns to the note list.
+Read Note has a dictionary panel. It looks up a word through `/api/Content/checkDictionary/:word`, which calls dictionaryapi.dev.
 
 ## Notifications
 
-The Notifications page checks the session, then uses a separate effect to fetch notifications for that user. Results are ordered by notification creation time, newest first.
+When someone uploads a note, other subscribers to that course get a notification. The Notifications page lists them as note cards. Clicking a card opens the note and dismisses that notification.
 
-Notifications reuse the same `NoteCard` as Browse and include the associated note's course, title, description, and upload date. Clicking a card opens that note. Loading, error, and empty states are included. Notifications are fetched when the page loads; live updates and read/unread tracking are not implemented.
+## Discussions
 
-## Responsive layout and request handling
+Pick a course, see its questions, open one, and reply. Create Post is `/create-post/:courseCode`. Question details are `/question/:questionId`.
 
-- Browse uses a three-column CSS grid, two columns below 900px, and one column below 600px.
-- Notifications uses a single-column flex layout.
-- The home hero and upload card stack vertically on smaller screens.
-- Fetch effects use abort signals and cleanup to cancel requests when the component unmounts or dependencies change.
-- Cancelled requests are ignored. Other data-fetch failures display an error; unauthorized responses redirect to signup.
+## Bookmarks
+
+On Read Note you can bookmark or unbookmark. Bookmarks is a list of saved notes.
 
 ## Backend endpoints
 
-Authentication endpoints use the `/api/auth` prefix:
+`/api/auth`: POST `/signup`, `/login`, `/logout`; GET `/me`.
 
-| Method | Path | Purpose |
+`/api/Content` (login required): courses, upload, notes, retrieve file, filter search, dictionary, bookmarks, notifications, discussions, delete note.
+
+## Technology
+
+- Frontend: React 19, React Router, Vite, CSS Modules.
+- Backend: Express, Multer, bcrypt, SQLite. Sessions: cookie + Map in `Session.js`.
+- Database: `Backend/Database/Users.db` (`User`, `Course`, `Subscription`, `Note`, `Notification`, `Questions`, `Responses`, `Bookmarks`).
+- PDFs live in `Backend/Uploads` and are served only when logged in.
+
+## Team
+
+Grep the name at the top of the files they wrote. Shared files have more than one name and a short note of who did what.
+
+| Name | Student ID | Work |
 | --- | --- | --- |
-| POST | `/signup` | Create an account. |
-| POST | `/login` | Start a session. |
-| POST | `/logout` | End the session. |
-| GET | `/me` | Get the logged-in user's ID and email. |
-
-Content endpoints use the `/api/Content` prefix and require login:
-
-| Method | Path | Purpose / payload |
-| --- | --- | --- |
-| GET | `/getAllCourses` | List all courses. |
-| GET | `/getUserCourse` | List the session user's registered courses. |
-| POST | `/getUserCourse` | List the session user's registered courses; no request body needed. |
-| POST | `/registerCourses` | Register for one course using `{ "courseId": 3 }`. |
-| DELETE | `/removeCourses` | Remove one subscription using `{ "courseId": 3 }`. |
-| POST | `/uploadNotes` | Multipart form with `courseId`, `title`, `description`, and `file`. |
-| GET | `/getAllNotes` | List note metadata and course codes without PDF URLs. |
-| GET | `/retrieveFile/:noteId` | Get one note's details and PDF URL. |
-| POST | `/getUserNotifications` | Get the session user's notifications; no request body needed. |
-
-## Technology and storage
-
-- Frontend: React 19, React Router, Vite, and CSS Modules.
-- Backend: Express, express-session, Multer, and SQLite.
-- Database: `Backend/Database/Users.db`.
-- Tables: `User`, `Course`, `Subscription`, `Note`, and `Notification`.
-- PDF files are stored separately from their database metadata and served under `/Uploads`.
-
-## Features still to implement
-
-- Search filtering on Browse.
-- My Uploads page and upload management.
-- Saved Notes functionality.
-- Creating and viewing note requests.
-- Drag-and-drop uploads.
-- Notification read/unread tracking and live updates.
+| Shayan Sheikh | 261209312 | Discussions (questions, posts, replies) |
+| Muhammed Taha Leghari | 261229284 | Notifications, My Courses, signup |
+| Samuel Kinyua | 261074364 | Dictionary, Browse search/filters, bookmarks, login page |
+| Matthew Bailet | 261052757 | Upload / download pipeline and custom sessions |

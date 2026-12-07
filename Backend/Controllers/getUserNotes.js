@@ -1,4 +1,4 @@
-// Shayan Sheikh
+// Matthew Bailet
 import { OpenDatabase } from "../Database/OpenDatabase.js";
 
 export async function getUserNotes(req, res) {

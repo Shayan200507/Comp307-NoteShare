@@ -1,3 +1,4 @@
+// Shayan Sheikh
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { getCurrentUser } from '../../api/auth';

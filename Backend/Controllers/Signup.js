@@ -1,4 +1,4 @@
-// Shayan Sheikh
+// Muhammed Taha Leghari
 import bcrypt from "bcrypt";
 import { OpenDatabase } from "../Database/OpenDatabase.js";
 
@@ -7,6 +7,10 @@ export async function Signup(req, res) {
 
     if (typeof email !== "string" || !email.trim() || typeof password !== "string" || !password) {
         return res.status(400).json({ error: "Email and password are required" });
+    }
+
+    if (password.length < 8) {
+        return res.status(400).json({ error: "Password must be at least 8 characters" });
     }
 
     let db;

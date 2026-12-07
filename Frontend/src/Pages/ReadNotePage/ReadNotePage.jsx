@@ -1,3 +1,8 @@
+// Matthew Bailet
+// Samuel Kinyua
+// Shayan Sheikh
+// Pdf viewer + download/delete is matthew. dictionary on the side is samuel.
+// bookmark button is shayan.
 import { getCurrentUser } from '../../api/auth';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';

@@ -1,3 +1,7 @@
+// Shayan Sheikh
+// Muhammed Taha Leghari
+// shayan did the nav, hamburger, logout. taha added the
+// Notification count on the menu.
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import bookIcon from '../../Pages/SignupPage/icons/book.svg';
