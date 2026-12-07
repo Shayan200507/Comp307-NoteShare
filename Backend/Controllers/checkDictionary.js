@@ -1,6 +1,4 @@
-// Shayan Sheikh
-
-
+// Samuel Kinyua
 export async function checkDictionary(req, res){
     const {word} =  req.params
 

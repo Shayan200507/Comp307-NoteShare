@@ -1,4 +1,4 @@
-// Shayan Sheikh
+// Matthew Bailet
 import path from "node:path";
 import multer from "multer";
 import { randomUUID } from "node:crypto";
@@ -14,6 +14,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({
     storage,
+    limits: { fileSize: 25 * 1024 * 1024 },
     fileFilter: (req, file, cb) => {
         if (file.mimetype === "application/pdf") {
             cb(null, true);

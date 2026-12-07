@@ -1,5 +1,4 @@
 // Shayan Sheikh
-
 import { OpenDatabase } from "../Database/OpenDatabase.js";
 
 export async function CreateQuestion(req, res) {

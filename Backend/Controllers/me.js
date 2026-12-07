@@ -1,4 +1,4 @@
-// Shayan Sheikh
+// Matthew Bailet
 import bcrypt from "bcrypt";
 import { OpenDatabase } from "../Database/OpenDatabase.js";
 

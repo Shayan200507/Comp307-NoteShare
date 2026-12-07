@@ -1,3 +1,4 @@
+// Muhammed Taha Leghari
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import bookIcon from './icons/book.svg';
@@ -26,6 +27,10 @@ function SignupPage() {
             return;
         }
 
+        if (password.length < 8) {
+            setError('Password must be at least 8 characters');
+            return;
+        }
         if (password !== confirmPassword) {
             setError('Passwords do not match');
             return;

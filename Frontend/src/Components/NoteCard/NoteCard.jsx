@@ -1,3 +1,4 @@
+// Samuel Kinyua
 import styles from './NoteCard.module.css';
 import { useNavigate } from 'react-router';
 

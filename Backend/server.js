@@ -1,9 +1,13 @@
 // Shayan Sheikh
+// Matthew Bailet
+// shayan put the express app together (cors, routers, 404).
+// Matthew hooked in the session middleware and made /Uploads login-only.
 import express from "express"
-import session  from "express-session"
 import cors from "cors";
 import {AuthHandler} from "./Routers/AuthRouter.js"
 import {ContentHandler} from "./Routers/ContentRouter.js"
+import { sessionMiddleware } from "./Middleware/Session.js"
+import { LoginCheck } from "./Middleware/LoginCheck.js";
 import path from "path"
 
 
@@ -19,23 +23,12 @@ server.use(cors({
 
 server.use(express.json())
 
-server.use("/Uploads", express.static(
+server.use(sessionMiddleware)
+
+// PDFs require login
+server.use("/Uploads", LoginCheck, express.static(
     path.join(import.meta.dirname, "Uploads")
 ));
-
-
-server.use(session({
-    secret: process.env.SPIRAL_SESSION_SECRET|| 'dev-secret' ,
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax"
-    }
-
-}))
 
 
 server.use("/api/auth",AuthHandler)

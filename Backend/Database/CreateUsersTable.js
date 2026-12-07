@@ -1,4 +1,9 @@
 // Shayan Sheikh
+// Matthew Bailet
+// Samuel Kinyua
+// Muhammed Taha Leghari
+// shayan: questions/responses. matthew: Note. taha: Notification.
+// Samuel: Bookmarks.
 import {OpenDatabase} from "./OpenDatabase.js"
 
 async function createUsersTable(){

@@ -1,4 +1,4 @@
-// Shayan Sheikh
+// Samuel Kinyua
 import { OpenDatabase } from "../Database/OpenDatabase.js";
 
 export async function getBookmarkStatus(req, res) {
